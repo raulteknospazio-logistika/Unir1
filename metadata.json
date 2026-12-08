@@ -1,0 +1,6 @@
+{
+  "name": "Teknospazio - CRM y Cotizador Express",
+  "description": "Plataforma unificada de CRM comercial y Cotizador Express de recubrimientos arquitectónicos para Teknospazio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

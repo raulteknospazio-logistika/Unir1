@@ -1,0 +1,5 @@
+CRM Grupo Ferrekasa — Performance Balance, base v1.1
+Paquete completo de la versión adjunta, no de la versión posterior desplegada. No sustituir producción v1.2/v1.3. Probar localmente o en Preview con autorización y sin escribir datos reales.
+Vercel: framework Vite, npm ci, npm run build, salida dist. Conservar variables de entorno existentes. No ejecutar SQL incluido: es el original sin cambios.
+Se modificaron únicamente CSS y una referencia CSS en index.html. app.js, package.json, lockfile y SQL intactos. No se agregan funciones ni métricas nuevas.
+Validación: sintaxis JS, estructura ZIP e integridad de archivos conservados. No se pudo instalar dependencias en este entorno; compilación y pruebas de interfaz pendientes.

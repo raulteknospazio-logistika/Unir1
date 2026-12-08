@@ -1,0 +1,1 @@
+R31.3: agenda agrupada por ID de contacto (no por nombre); conserva acciones por oportunidad. Dirección: filtros de sucursal existentes y periodo de día/mes/año. Ventas reales R24 con cobertura explícita; conversión sobre cierres fechados. Sin SQL nuevo. Publicar ZIP y comprobar roles y cifras. No incluye cambios R30.

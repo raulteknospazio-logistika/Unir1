@@ -1,0 +1,9 @@
+# CRM — Edición e importación de vendedores
+Basado en el último ZIP de alta de vendedores entregado (base v1.1). No incluye automáticamente mejoras v1.2/v1.3 de otros despliegues. No reemplazar una versión más nueva sin comparar.
+
+- Dirección General > Usuarios y vendedores > Editar: nombre, correo de acceso, teléfono de contacto y sucursal. El teléfono se guarda como metadato de contacto de Auth, no como credencial ni permiso. Conserva el identificador, rol y estado. El cambio de sucursal no reasigna registros anteriores; revisarlos previamente. No cambia contraseñas existentes.
+- Importar CSV > descargar plantilla > llenar nombre, correo, telefono (opcional), sucursal (Cuajimalpa, Metepec, León). Guardar como CSV UTF-8. Hasta 50 filas; se validan duplicados internos, campos y sucursal antes de confirmar. Las cuentas existentes no se sobreescriben; se informa el error por fila. No reintentar sin verificar las cuentas si falla la conexión.
+- Cada alta importada genera una contraseña aleatoria individual, mostrada una vez en el resultado. Entregar individualmente por canal privado; no almacenar en hojas compartidas. El CRM no impone cambio obligatorio de contraseña.
+- No ejecutar SQL adicional. Reutiliza SUPABASE_SERVICE_ROLE_KEY, VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY. Secretos solo en servidor. La API vuelve a verificar sesión, rol director y estado activo en cada operación; solo edita vendedores.
+- Probar en un entorno Preview con base de pruebas y variables correspondientes antes de promover. No usar una llave de producción para datos de prueba. Vite / npm ci / npm run build / dist / Node 22. La función api/users.js requiere Vercel.
+- Sintaxis JS verificada; compilación completa no ejecutada por dependencias locales incompletas. No se probaron operaciones contra Supabase real ni se modificó producción.

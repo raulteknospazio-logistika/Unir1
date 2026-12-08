@@ -1,0 +1,2 @@
+# R31.1 — Agenda comercial
+Desde Resumen > Agenda comercial, pulsa el título de la oportunidad para abrir su expediente. El nombre del contacto abre su ficha cuando está disponible. En el expediente utiliza Registrar contacto para guardar el seguimiento y programar la siguiente acción, o vuelve a la agenda. Se mantienen los permisos existentes. No hay nueva migración SQL: conserva las migraciones R29.2 y R31 ya instaladas. Publica el ZIP y recarga el navegador. La R30 sigue pendiente. Prueba con un gerente y un vendedor; la ejecución en producción no se ha verificado.

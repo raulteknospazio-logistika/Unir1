@@ -1,0 +1,10 @@
+# Alta de vendedores desde Dirección General
+Paquete basado en el ZIP v1.1 con Performance Balance. Conserva su funcionalidad; no recupera por sí solo las mejoras v1.2/v1.3. No sustituir una versión más nueva sin comparar.
+
+1. En Vercel, en el mismo proyecto CRM, Settings > Environment Variables, conservar VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY. Agregar SUPABASE_SERVICE_ROLE_KEY con la llave service_role de Supabase del proyecto CRM (Settings > API Keys > Legacy API Keys). Marcar como sensible si está disponible. No usar prefijo VITE_ ni compartirla. Configurar en el entorno de prueba y producción cuando corresponda.
+2. Publicar primero en Preview con Vite, npm ci, npm run build, salida dist, Node 22. La carpeta api contiene una función de servidor Vercel. No subir solo dist. No ejecutar SQL adicional para esta función: utiliza crm_profiles y crm_branches existentes.
+3. Iniciar sesión como director, Gestión > Usuarios y vendedores > Nuevo vendedor. Introducir nombre, correo correcto, sucursal y contraseña inicial de al menos 12 caracteres. Entregarla de forma privada. El servidor valida el token, consulta el rol activo en la base y crea exclusivamente un vendedor. No modifica cuentas existentes.
+4. Registrar un cliente si aún no existe. Crear oportunidad y seleccionar vendedor de su sucursal. Probar inicio de sesión con el vendedor y comprobar que no puede acceder a la función de administración ni a registros ajenos según RLS. Revisar también prospectos, tareas y expedientes antes de publicar.
+5. Si falla el alta, revisar el mensaje; no deshabilitar RLS. Si ya existe el correo, no se modifica esa cuenta: revisar su perfil desde Supabase. La asignación directa a Dirección no está incluida porque la versión original documenta restricciones de base que exigen seller; se requiere revisar la SQL real antes de cambiar esa regla.
+
+Verificación local: sintaxis JavaScript y ZIP; no se pudo ejecutar compilación completa ni alta real en Supabase. No se modificó producción.

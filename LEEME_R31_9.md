@@ -1,0 +1,8 @@
+# R31.9 — Bajas de clientes y control de Dirección
+Base: R31.8. Respaldar Supabase, ejecutar únicamente CRM_R31_9_Bajas.sql y publicar el ZIP. No volver a ejecutar migraciones anteriores.
+- Gerente de sucursal de origen y vendedor asignado pueden cancelar; otros perfiles no pueden modificar la baja. Dirección puede eliminar de cartera o reactivar.
+- Dirección: Clientes > Cartera y cancelados / Cancelados por sucursal / Papelera de Dirección. Las bajas se resaltan en rojo. El expediente indica fecha, autor y motivo.
+- Eliminación lógica, no física. Se conservan ventas, documentos, historial y oportunidades existentes; estas y sus tareas siguen abiertas hasta que el responsable las resuelva. Los clientes dados de baja no cuentan como cartera activa. El directorio global conserva coincidencias para evitar duplicados. Se bloquean nuevas oportunidades en la sucursal de origen cancelada y en todas las sucursales si Dirección archiva.
+- El registro de auditoría crm_r319_audit conserva cada acción. No hay una pantalla independiente de auditoría.
+- Validación pendiente en Supabase: probar con cliente de prueba asignado a vendedor, cancelar desde vendedor, verificar fila roja en Dirección, archivar, verificar papelera y reactivar. Probar que otro vendedor no pueda cancelar y que no se creen nuevas oportunidades en sucursal cancelada. No probar con clientes reales sin respaldo.
+- La cancelación corresponde a la sucursal de origen, no a una baja independiente para cada sucursal que haya atendido al mismo cliente global. No se modifican las políticas de lectura histórica ni se cierran tareas automáticamente.

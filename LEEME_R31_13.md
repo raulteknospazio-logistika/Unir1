@@ -1,0 +1,2 @@
+# R31.13
+Ejecutar SQL R31.13 y publicar ZIP. Resultados ganados y perdidos visibles 72 horas desde cierre registrado; sin fecha de cierre permanecen visibles. No se eliminan registros ni se alteran indicadores históricos. Posventa a siete días del pago confirmado; tareas automáticas anteriores pendientes se reprograman. No envía WhatsApp automáticamente. No genera tareas retroactivas para ventas sin tarea salvo al actualizar posteriormente una oportunidad pagada. Validar en Supabase de prueba.

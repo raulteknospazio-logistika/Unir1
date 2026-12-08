@@ -1,0 +1,5 @@
+R5 - Antiduplicados. Base: R4.
+1. Respalda la base CRM. Ejecuta CRM_R5_Antiduplicados.sql en SQL Editor del proyecto CRM (incluye columnas R4). No borra datos. Verifica éxito antes de desplegar.
+2. Despliega el ZIP en una versión de prueba con las variables existentes. No cambies llaves ni roles.
+3. Prueba alta/edición de clientes, prospectos, conversión de prospecto, alta/edición/importación de vendedores, y referidos. Prueba mismo nombre con acentos, teléfono con +52, correo con mayúsculas y RFC repetido en otra sucursal. Nombres iguales se bloquean: no hay excepción de homónimos todavía. RFC genéricos y campos opcionales vacíos no bloquean. La base comercial y la de personal se validan por separado.
+4. Los duplicados históricos permanecen intactos; revisar manualmente. La comprobación de personal se realiza en API, no hay garantía de exclusión atómica de teléfono/RFC ante solicitudes simultáneas. No se modifica Supabase Auth directamente. No se ha probado contra producción ni compilado con dependencias instaladas.
